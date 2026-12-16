@@ -1,0 +1,33 @@
+{
+  "id": "claude-code",
+  "name": "Claude Code",
+  "version": "1.0.0",
+  "description": "Opens Claude Code in a terminal tab inside CamelCode. Adds commands to start or continue a session, open one in a folder, and ask Claude about the current file or selection.",
+  "author": "Xhelphin",
+  "homepage": "https://github.com/Xhelphin/CamelCode-ClaudeCode-plugin",
+  "main": "main.js",
+  "engines": { "camelcode": "^2.1.0" },
+  "permissions": ["terminal"],
+  "contributes": {
+    "commands": [
+      { "id": "open", "title": "Open Claude Code", "category": "Claude Code", "keys": { "jetbrains": "Mod-Alt-c", "vscode": "Mod-Alt-c" } },
+      { "id": "newSession", "title": "New Claude Code Session", "category": "Claude Code" },
+      { "id": "continue", "title": "Continue Last Claude Code Session", "category": "Claude Code" },
+      { "id": "askAboutFile", "title": "Ask Claude Code About This File", "category": "Claude Code" },
+      { "id": "openInFolder", "title": "Open Claude Code Here", "category": "Claude Code" }
+    ],
+    "menus": [
+      { "location": "tools", "command": "open" },
+      { "location": "tools", "command": "continue" },
+      { "location": "editor/context", "command": "askAboutFile", "title": "Ask Claude Code…", "when": "file" },
+      { "location": "projectTree/context", "command": "openInFolder", "when": "folder" },
+      { "location": "projectTree/context", "command": "askAboutFile", "title": "Ask Claude Code About This File…", "when": "file" }
+    ],
+    "settings": [
+      { "key": "command", "title": "Claude Code command", "type": "string", "default": "claude", "description": "The program to run. Use a full path if claude is not on your PATH." },
+      { "key": "extraArgs", "title": "Extra arguments", "type": "string", "default": "", "description": "Added to every launch, as typed (for example --model opus)." },
+      { "key": "reuseTerminal", "title": "Reuse the Claude Code terminal", "type": "boolean", "default": true, "description": "Open Claude Code brings the running session to the front instead of starting another." },
+      { "key": "openOnStartup", "title": "Open when a project opens", "type": "boolean", "default": false, "description": "Start Claude Code in the project folder whenever you open a project." }
+    ]
+  }
+}

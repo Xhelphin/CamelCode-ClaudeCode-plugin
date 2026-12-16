@@ -1,0 +1,9 @@
+{
+  "name": "camelcode-claude-code",
+  "private": true,
+  "type": "module",
+  "description": "Claude Code plugin for CamelCode (this file only holds the test script; CamelCode reads manifest.json)",
+  "scripts": {
+    "test": "node --test"
+  }
+}
